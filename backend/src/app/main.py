@@ -5,10 +5,10 @@ from pathlib import Path
 
 from fastapi.staticfiles import StaticFiles
 from .chat import reply
-from .models import get_model
+from .agent import get_agent
 
 app = FastAPI()
-model = get_model()
+agent = get_agent()
 
 
 class Message(BaseModel):
@@ -27,7 +27,7 @@ class ChatResponse(BaseModel):
 @app.post("/api/chat", response_model=ChatResponse)
 def chat(request: ChatRequest) -> ChatResponse:
     history = [msg.model_dump() for msg in request.history]
-    return ChatResponse(answer=reply(model, history))
+    return ChatResponse(answer=reply(agent, history))
 
 ROOT = Path(__file__).resolve().parents[3]
 DIST = ROOT / "frontend" / "dist"

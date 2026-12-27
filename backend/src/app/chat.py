@@ -8,9 +8,13 @@ SYSTEM = " you are a helpful assistant for creating Gatuvid -( Find the way. The
 def to_messages(history : list[dict])->list[dict]:
     return [{'role':'system','content':SYSTEM} , *history]
 
-def reply(model,history:list[dict])->str:
+def reply(agent, history: list[dict]) -> str:
+    result = agent.invoke(
+        {"messages": history},
+        config={"recursion_limit": 12},
+    )
 
-    return model.invoke(to_messages(history)).content
+    return result["messages"][-1].text
 
 
 def stream_reply(model,history:list[dict])->Iterator[str]:
