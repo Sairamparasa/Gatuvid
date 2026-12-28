@@ -22,7 +22,7 @@ def get_model(name: str | None = None):
     return init_chat_model(
         name,
         temperature=0,
-        max_retries=2,
+        max_retries=0,
     )
 
 

@@ -7,6 +7,10 @@ from fastapi.staticfiles import StaticFiles
 from .chat import reply
 from .agent import get_agent
 
+import logging
+
+logging.basicConfig(level=logging.INFO)
+
 app = FastAPI()
 agent = get_agent()
 

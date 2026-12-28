@@ -11,7 +11,7 @@ def to_messages(history : list[dict])->list[dict]:
 def reply(agent, history: list[dict]) -> str:
     result = agent.invoke(
         {"messages": history},
-        config={"recursion_limit": 12},
+        config={"recursion_limit": 50},
     )
 
     return result["messages"][-1].text
