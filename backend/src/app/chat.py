@@ -8,10 +8,13 @@ SYSTEM = " you are a helpful assistant for creating Gatuvid -( Find the way. The
 def to_messages(history : list[dict])->list[dict]:
     return [{'role':'system','content':SYSTEM} , *history]
 
-def reply(agent, history: list[dict]) -> str:
+def reply(agent, message: str, thread_id: str) -> str:
     result = agent.invoke(
-        {"messages": history},
-        config={"recursion_limit": 50},
+        {"messages": [{"role": "user", "content": message}]},
+        config={
+            "configurable": {"thread_id": thread_id},
+            "recursion_limit": 50,
+        },
     )
 
     return result["messages"][-1].text

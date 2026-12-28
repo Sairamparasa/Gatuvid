@@ -12,9 +12,10 @@ from langchain.agents.middleware import ToolErrorMiddleware
 from .middleware.errors import tool_error_message
 import logging
 
-def get_agent():
+def get_agent(checkpointer):
     return create_agent(
         model=get_model(),
+        checkpointer=checkpointer,
         middleware=[log_tool_call,
             ModelCallLimitMiddleware(
                 run_limit=5,

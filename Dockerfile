@@ -30,6 +30,9 @@ COPY backend/src ./backend/src
 
 COPY --from=frontend-build /frontend/dist ./frontend/dist
 
+COPY alembic.ini ./
+COPY backend/migrations ./backend/migrations
+
 RUN useradd --create-home appuser
 
 USER appuser
