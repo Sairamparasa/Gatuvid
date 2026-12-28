@@ -26,20 +26,13 @@ def get_agent():
                     backoff_factor=2.0,
                     ),
             ToolErrorMiddleware(tool_error_message),
-                ToolRetryMiddleware(
+            ToolRetryMiddleware(
                     tools=["web_search"],
                     max_retries=2,
                     retry_on=(TavilyTimeoutError,),
                     on_failure="error",
                 ),
-            
-            ToolRetryMiddleware(
-                tools=["web_search"],
-                max_retries=2,
-                initial_delay=1.0,
-                retry_on=(TavilyTimeoutError,),
-                on_failure="error",
-            ),    
+          
                     ],
     
         tools=[get_datetime,web_search],
