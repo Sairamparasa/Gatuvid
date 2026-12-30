@@ -14,7 +14,6 @@ PROVIDERS = {
 def get_model(name: str | None = None):
     name = name or settings().model
     provider = name.split(":", 1)[0]
-    name = name or settings().model
     print("Loaded model:", name)
     if provider not in PROVIDERS:
         raise ValueError(f"Unsupported provider: {provider}")

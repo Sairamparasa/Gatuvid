@@ -5,6 +5,9 @@ Revises:
 Create Date: 2026-12-28 15:08:26.599442
 
 """
+
+
+
 from typing import Sequence, Union
 
 from alembic import op
@@ -51,3 +54,8 @@ def downgrade() -> None:
     op.drop_table('messages', schema='app_data')
     op.drop_table('conversations', schema='app_data')
     # ### end Alembic commands ###
+
+
+
+
+

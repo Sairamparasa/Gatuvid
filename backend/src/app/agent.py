@@ -11,6 +11,8 @@ from tavily import TimeoutError as TavilyTimeoutError
 from langchain.agents.middleware import ToolErrorMiddleware
 from .middleware.errors import tool_error_message
 import logging
+from .tools.knowledge_search import knowledge_search
+from .prompts import GENERAL_SYSTEM_PROMPT
 
 def get_agent(checkpointer):
     return create_agent(
@@ -36,9 +38,9 @@ def get_agent(checkpointer):
           
                     ],
     
-        tools=[get_datetime,web_search],
-        system_prompt="u are a specialized assistant , and remember the thing that ur cutoff date is not present time , so if user asks something , use the tools to answer instead of answering generally",
-    )
+        tools=[get_datetime, web_search],
+            system_prompt=GENERAL_SYSTEM_PROMPT,
+            )
 
 
 logging.basicConfig(level=logging.INFO)
