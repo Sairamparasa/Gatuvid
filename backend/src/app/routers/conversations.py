@@ -5,10 +5,20 @@ from fastapi import APIRouter, Request
 from pydantic import BaseModel, ConfigDict
 from fastapi import HTTPException
 from ..db.models import Message
-
+from typing import Literal
 from ..db.models import Conversation
+from ..api_schemas import CitationResponse
+
 
 router = APIRouter(prefix="/api/conversations")
+
+
+
+ConversationMode = Literal["knowledge", "general"]
+
+
+class ConversationCreate(BaseModel):
+    mode: ConversationMode = "knowledge"
 
 
 class ConversationResponse(BaseModel):
@@ -18,18 +28,27 @@ class ConversationResponse(BaseModel):
     title: str
     created_at: datetime
     updated_at: datetime
+    mode: ConversationMode
 
 
 @router.post("", response_model=ConversationResponse, status_code=201)
-def create_conversation(request: Request):
+def create_conversation(
+    request: Request,
+    payload: ConversationCreate | None = None,
+):
+    payload = payload or ConversationCreate()
+
     with request.app.state.session_factory.begin() as session:
-        conversation = Conversation(title="New chat")
+        conversation = Conversation(
+            title="New chat",
+            mode=payload.mode,
+        )
         session.add(conversation)
         session.flush()
 
-    return conversation
+        response = ConversationResponse.model_validate(conversation)
 
-
+    return response
 
 
 @router.get("", response_model=list[ConversationResponse])
@@ -52,6 +71,8 @@ class MessageResponse(BaseModel):
     role: str
     content: str
     created_at: datetime
+    citations: list[CitationResponse]
+
 
 
 @router.get("/{conversation_id}/messages", response_model=list[MessageResponse])
