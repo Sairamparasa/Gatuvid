@@ -1,5 +1,12 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import "./App.css";
+import Markdown from "react-markdown";
+import remarkGfm from "remark-gfm";
+
+const markdownComponents = {
+  img: ({ alt }) => alt || null,
+  table: ({ children }) => <div className="table-scroll"><table>{children}</table></div>,
+};
 
 
 const DEFAULT_MODE = "knowledge";
@@ -366,7 +373,11 @@ export default function App() {
               )}
 
               <div className="message-content">
-                {message.content}
+                {message.role === "assistant" ? (
+                  <Markdown remarkPlugins={[remarkGfm]} components={markdownComponents} skipHtml>
+                    {message.content}
+                  </Markdown>
+                ) : message.content}
               </div>
 
               {message.role === "assistant" && (
